@@ -2,7 +2,7 @@ name: Generate Stats Images
 
 on:
   push:
-    branches: [ master, fix/stats-python-312 ]
+    branches: [ master ]
   schedule:
     - cron: "5 0 * * *"
   workflow_dispatch:
@@ -45,7 +45,6 @@ jobs:
 
     # Commit all changed files to the repository
     - name: Commit to the repo
-      if: github.ref == 'refs/heads/master'
       run: |
         git config --global user.name "jstrieb/github-stats"
         git config --global user.email "github-stats[bot]@jstrieb.github.io"
